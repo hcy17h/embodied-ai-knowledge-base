@@ -24,6 +24,8 @@
 | 厂商 | [宇树产品线与行业方案](docs/04-宇树产品线与行业方案.md) | 机器狗、人形、机械臂、灵巧手与四类行业方案 |
 | 厂商 | [优必选产品线与场景](docs/05-优必选产品线与场景.md) | 工业、商用、轮式、仿生四条人形产品线 |
 
+本仓库 `docs/` 保留 7 篇结构化摘要；本地 Dify 评测实际入库 9 份（额外包含 3 份宇树 SDK/ROS README 与上海方案 PDF，未导入 07 国标摘要），明细见 [dify/README.md](dify/README.md)。
+
 每篇文档都标注了来源与原文链接，摘要只保留可用于问答的事实与口径。
 
 ## 评测集
@@ -38,21 +40,30 @@
 
 判定标准与指标计算见 [eval/rubric.md](eval/rubric.md)。评测只看文档内可定位的答案，综合题允许结合行业常识，但必须说明依据。
 
+## 评测结果
+
+在当前配置（Top K=5、语义/关键词 0.7/0.3、Rerank 关闭；`BAAI/bge-m3` + `deepseek-flash`）下，20 题人工评测 **70%（14/20）→ 85%（17/20）**。第三轮提高关键词权重后退步到严格 50%（对+部分对 14/20；按 rubric 的宽松口径为 60%），最终回退到第二轮配置。详见 [eval/results.md](eval/results.md)，原始回答见 [round2-answers.md](eval/round2-answers.md)、[round3-answers.md](eval/round3-answers.md)。
+
 ## 怎么用
 
 1. 克隆仓库，把 `docs/` 下的 Markdown 导入 Dify 或 RAGFlow 的知识库。
-2. 推荐配置：分段 500–800 字，召回 Top K 3–5，文档量大时加 rerank；先跑默认配置做基线，再只改一个变量做对比。
+2. 推荐配置：分段 500–800 字，召回 Top K 3–5，文档量大时加 rerank；先跑基线，再优先按单变量做对比（本项目三轮实测配置见 [eval/results.md](eval/results.md)）。
 3. 用 `eval/questions.md` 逐题提问，按 `eval/rubric.md` 记录对、部分对、错，以及回答引用的片段是否真的包含答案。
 4. 对比至少一组配置，例如分段长度或召回条数，记录准确率、引用命中率与平均响应时间。
 
 建议的记录字段：题号、类型、问题、期望要点、系统回答、引用片段、判定、备注。
+
+## Dify 配置
+
+本次评测使用的 Dify 入库文档、分段、模型与检索参数见 [dify/README.md](dify/README.md)，数据集检索配置见 [dify/dataset-retrieval-config.json](dify/dataset-retrieval-config.json)。仓库不随附 Dify 应用 DSL；可按配置说明在本地 Dify 中复现。
 
 ## 边界
 
 - 这是公开资料的二次整理，不是客户项目，也不含任何客户数据。
 - 摘要可能与最新产品型号、政策修订存在时间差，对外使用前要以原文为准。
 - 厂商产品线只整理到公开页面能确认的程度，具体型号的负载、续航、防护等级需要向厂商索取最新参数表。
-- 仓库不含 Dify 应用导出文件与评测结果；评测结果依赖具体模型、分段与召回配置，换环境需要重跑。
+- 仓库不包含 Dify 应用 DSL；知识库配置与复现步骤见 [dify/README.md](dify/README.md)，三轮评测结果见 [eval/results.md](eval/results.md)。评测结果依赖模型、分段与召回配置，换环境需要重跑。
+- 20 题样本较小；引用命中率、平均响应时间未单独记录。实验过程中另有两轮异常回答未纳入对比（见 [eval/results.md](eval/results.md)）。
 - 综合题的参考答案是判断框架，不是唯一正确答案。
 
 ## 版权

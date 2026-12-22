@@ -1,0 +1,32 @@
+{
+  "note": "Read from the local Dify dataset retrieval_model. Not a Dify DSL.",
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_provider": "langgenius/openai_api_compatible/openai_api_compatible",
+  "indexing_technique": "high_quality",
+  "chunk_settings": {
+    "markdown_docs": { "max_tokens": 500, "chunk_overlap": 50 },
+    "pdf_doc": { "max_tokens": 4000, "chunk_overlap": 50 }
+  },
+  "retrieval_model": {
+    "top_k": 5,
+    "weights": {
+      "weight_type": "customized",
+      "vector_setting": {
+        "vector_weight": 0.7,
+        "embedding_model_name": "BAAI/bge-m3",
+        "embedding_provider_name": "langgenius/openai_api_compatible/openai_api_compatible"
+      },
+      "keyword_setting": { "keyword_weight": 0.3 }
+    },
+    "search_method": "semantic_search",
+    "reranking_mode": "weighted_score",
+    "reranking_model": {
+      "reranking_model_name": "",
+      "reranking_provider_name": ""
+    },
+    "score_threshold": 0,
+    "reranking_enable": false,
+    "score_threshold_enabled": false,
+    "metadata_filtering_conditions": null
+  }
+}
