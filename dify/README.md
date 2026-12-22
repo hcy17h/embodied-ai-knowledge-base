@@ -27,6 +27,11 @@
 
 说明：仓库 `docs/` 保留 7 篇结构化摘要；本地 Dify 评测时实际入库的是上表 9 份，额外包含 3 份宇树 README 与上海方案 PDF（仓库未导入 07 人形机器人国标摘要）。两份清单的差异不影响评测题的题意，但复现时应按上表入库。
 
+上表中的 3 份宇树 README 来源：
+- [unitree_sdk2_python](https://github.com/unitreerobotics/unitree_sdk2_python)
+- [unitree_sdk2](https://github.com/unitreerobotics/unitree_sdk2)
+- [unitree_ros](https://github.com/unitreerobotics/unitree_ros)
+
 ## 分段与索引
 
 - 索引方式：高质量
